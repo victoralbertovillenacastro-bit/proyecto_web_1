@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Culinaria | Recetas Paso a Paso</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <h1>🍳 Guía Práctica de Cocina</h1>
+        <p>Aprende a preparar platos deliciosos paso a paso</p>
+        
+        <div class="controles">
+            <input type="text" id="buscador" placeholder="Buscar receta (ej. Lomo, Panqueques)...">
+            <div class="filtros">
+                <button class="btn-filtro activo" data-categoria="todas">Todas</button>
+                <button class="btn-filtro" data-categoria="desayuno">Desayunos</button>
+                <button class="btn-filtro" data-categoria="almuerzo">Almuerzos</button>
+                <button class="btn-filtro" data-categoria="postre">Postres</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <!-- Aquí se cargarán las tarjetas de recetas desde JavaScript -->
+        <section id="lista-recetas" class="grid-recetas"></section>
+    </main>
+
+    <!-- Ventana Modal para ver la guía paso a paso -->
+    <div id="modal-receta" class="modal oculto">
+        <div class="modal-contenido">
+            <span id="cerrar-modal" class="cerrar">&times;</span>
+            <h2 id="modal-titulo"></h2>
+            <p class="modal-meta" id="modal-tiempo"></p>
+            
+            <div class="modal-cuerpo">
+                <div class="columna">
+                    <h3>🛒 Ingredientes</h3>
+                    <ul id="modal-ingredientes"></ul>
+                </div>
+                <div class="columna">
+                    <h3>👨‍🍳 Preparación</h3>
+                    <ol id="modal-pasos"></ol>
+                </div>
+            </div>
+
+            <!-- Temporizador útil para cocinar -->
+            <div class="temporizador-box">
+                <h4>⏱️ Temporizador de Cocina</h4>
+                <div id="display-timer">00:00</div>
+                <div class="timer-botones">
+                    <button onclick="iniciarTimer(5)">5 min</button>
+                    <button onclick="iniciarTimer(10)">10 min</button>
+                    <button onclick="iniciarTimer(15)">15 min</button>
+                    <button onclick="detenerTimer()" class="btn-detener">Detener</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
